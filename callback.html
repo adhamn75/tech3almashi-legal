@@ -1,0 +1,13 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>TikTok · tech3almashi</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.8}code{display:block;direction:ltr;word-break:break-all;background:#f3f3f3;padding:12px;border-radius:8px}button{font-size:18px;padding:10px 18px;margin:8px 0}</style></head>
+<body><h1>تيك توك</h1><div id="out"></div>
+<script>
+const p=new URLSearchParams(location.search), out=document.getElementById('out');
+if(p.get('code')){
+  const c=p.get('code');
+  out.innerHTML='<p>تمّت الموافقة. انسخ الكود وحطّه بـ GitHub بخانة <b>code</b>، وكبّس Run workflow. الكود بيخلص بعد كم دقيقة.</p><code id="c"></code><button id="b">انسخ الكود</button><p><a href="https://github.com/adhamn75/techalmashi/actions/workflows/tiktok_connect.yml">افتح صفحة GitHub</a></p>';
+  document.getElementById('c').textContent=c;
+  document.getElementById('b').onclick=()=>{navigator.clipboard.writeText(c);document.getElementById('b').textContent='انْسَخ ✓'};
+  history.replaceState(null,'',location.pathname);
+}else{out.textContent='ما في كود. '+(p.get('error_description')||p.get('error')||'');}
+</script></body></html>
